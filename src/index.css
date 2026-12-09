@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Core backgrounds ───────────────────────────── */
+  --color-bg:      #0f0f11;   /* near-black, warm undertone */
+  --color-sidebar: #141417;   /* slightly lifted from bg */
+  --color-panel:   #1c1c20;   /* card/panel surface */
+  --color-panel2:  #242428;   /* elevated surface */
+
+  /* ── Brand accent ───────────────────────────────── */
+  --color-accent:  #7c6af7;   /* violet — confident, modern */
+  --color-accent2: #5b9af8;   /* blue complement */
+  --color-success: #34d399;   /* emerald */
+  --color-warn:    #f59e0b;   /* amber */
+  --color-danger:  #f87171;   /* red */
+
+  /* ── Text ───────────────────────────────────────── */
+  --color-ink:     #f0f0f2;   /* primary text */
+  --color-ink2:    #8a8a9a;   /* secondary / muted */
+  --color-ink3:    #55555f;   /* disabled / placeholder */
+
+  /* ── Borders ────────────────────────────────────── */
+  --color-line:    #2a2a30;   /* default border */
+  --color-line2:   #38383f;   /* hover/focus border */
+
+  /* ── Typography ─────────────────────────────────── */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+}
+
+/* ── Scrollbars ───────────────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a30 transparent;
+}
+*::-webkit-scrollbar        { width: 5px; height: 5px; }
+*::-webkit-scrollbar-thumb  { background: #2a2a30; border-radius: 10px; }
+*::-webkit-scrollbar-track  { background: transparent; }
+
+/* ── Accent glow (subtle, not laser) ─────────────── */
+.glow-accent {
+  box-shadow: 0 0 0 1px rgba(124,106,247,0.3), 0 0 20px rgba(124,106,247,0.1);
+}
+
+/* ── Chat message prose ───────────────────────────── */
+.chat-prose p           { margin: 0.3rem 0; line-height: 1.65; }
+.chat-prose ul          { margin: 0.3rem 0; padding-left: 1.1rem; list-style: disc; }
+.chat-prose li          { margin: 0.15rem 0; }
+.chat-prose strong      { color: #f0f0f2; font-weight: 600; }
+.chat-prose h3          { font-size: 0.875rem; font-weight: 600; margin-top: 0.75rem; }
+.chat-prose code {
+  font-family: var(--font-mono);
+  background: rgba(124,106,247,0.1);
+  border: 1px solid #2a2a30;
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.82em;
+  color: #a89cf7;
+}
+.chat-prose pre {
+  background: #141417;
+  border: 1px solid #2a2a30;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+.chat-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #c8c8d8;
+}
+
+/* ── Fade-in animation ────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadein { animation: fadeIn 0.18s ease-out; }
